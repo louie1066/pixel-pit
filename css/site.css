@@ -90,9 +90,11 @@
 
   /* Light theme: same layout, colours swapped */
   [data-theme="light"] {
-    --bg: #f4f1ea; --panel: #ffffff; --line: #d8d2c4; --edge: #e4dfd2; --surround: #d9d3c3; --header-top: #e2d9c2;
-    --text: #1d2033; --dim: #5a6080; --yellow: #8a6500; --cyan: #0a7d99; --pink: #c2185b;
+    --bg: #f4f6fb; --panel: #ffffff; --line: #d5dbe8; --edge: #e3e8f2; --surround: #e6ebf4; --header-top: #ffffff;
+    --text: #1d2033; --dim: #5a6080; --yellow: #7a5700; --cyan: #0a7d99; --pink: #c2185b;
   }
+  /* Light theme: solid white header and footer bars with a clear edge */
+  [data-theme="light"] header, [data-theme="light"] footer { background: #ffffff; }
 
   /* Ad slots: space is reserved but hidden until ADS_ON is set to true in the script */
   .ad-slot, .ad-below { display: none; min-height: 100px; }
