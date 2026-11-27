@@ -22,11 +22,12 @@
   @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
   html, body { background: var(--surround); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1 0 auto; width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 24px var(--pad) 48px; }
+  main { flex: 1 0 auto; width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 24px var(--pad) 48px; background: var(--bg); }
+  /* Side lines on tablet/desktop only; drawn inside main's padding so they never move the content */
+  @media (min-width: 768px) { main { box-shadow: inset 2px 0 0 var(--line), inset -2px 0 0 var(--line); } }
 
-  /* Page frame: side borders on tablet/desktop only */
-  .frame { flex: 1; width: 100%; max-width: var(--page-max); margin: 0 auto; display: flex; flex-direction: column; background: var(--bg);
-           border-left: 2px solid var(--line); border-right: 2px solid var(--line);
+  /* Page frame: full width, so header and footer colours run edge to edge */
+  .frame { flex: 1; width: 100%; display: flex; flex-direction: column;
            padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 
   /* Header: static on desktop, hides on scroll-down on mobile */
@@ -211,5 +212,4 @@
   .links a:hover { color: var(--cyan); }
   .fine { font-size: .75rem; }
 
-  /* Mobile: no side borders */
-  @media (max-width: 767px) { .frame { border-left: none; border-right: none; } }
+
