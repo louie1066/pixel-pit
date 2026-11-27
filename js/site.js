@@ -349,7 +349,7 @@ if (cf('cfSend')) {
 const header = document.getElementById('siteHeader');
 let lastY = window.scrollY;
 window.addEventListener('scroll', () => {
-  if (window.innerWidth >= 720) { header.classList.remove('hidden'); return; }
+  if (window.innerWidth >= 768) { header.classList.remove('hidden'); return; }
   const y = window.scrollY;
   if (y > lastY && y > 80) header.classList.add('hidden');
   else header.classList.remove('hidden');
