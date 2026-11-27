@@ -20,11 +20,9 @@
   /* Always reserve the scrollbar space so every page is exactly the same width, whether or not it is long enough to scroll */
   html { scrollbar-gutter: stable; }
   @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
-  html, body { background: var(--surround); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html, body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1 0 auto; width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 24px var(--pad) 48px; background: var(--bg); }
-  /* Side lines on tablet/desktop only; drawn inside main's padding so they never move the content */
-  @media (min-width: 768px) { main { box-shadow: inset 2px 0 0 var(--line), inset -2px 0 0 var(--line); } }
+  main { flex: 1 0 auto; width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 24px var(--pad) 48px; }
 
   /* Page frame: full width, so header and footer colours run edge to edge */
   .frame { flex: 1; width: 100%; display: flex; flex-direction: column;
